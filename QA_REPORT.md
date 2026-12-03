@@ -1,28 +1,22 @@
-# QA Report: SCULPT v3.12.0
+# QA Report: SCULPT v3.13.0
 
 **Date:** 2026-12-03
-**Verdict:** PASS (light QA: new probe p15 + screenshots checked by eye)
+**Verdict:** PASS (light QA: new probe p16, old probe p15, screenshots checked by eye)
 
 ## Change
-- **3 free machines as swaps:** Hack Squat (both leg press cards), Precor Glute Extension (Glute Kickback card), Lying Leg Curl (Romanian deadlift card). No new cards; session time is the same.
-- **Colours:** Hot Pink + Lilac on plum black. Warnings are amber. Icons are pink.
-- Spec: `docs/superpowers/specs/2026-12-03-free-machines-pink-design.md`.
+- **10 no-bench moves** (dumbbells + mat + wall, or standing): floor press, floor fly, push-up, standing squeeze raise, standing low-to-high fly, wall-seated press, half-kneeling 1-arm press, leaning lateral raise, side-lying rear-delt raise, split-stance row. Added as swaps on Push and Pull cards.
+- **New day: Dumbbell Upper** (tab DB UP, ~55 min, 6 cards). No bench needed.
+- **Weekly floors:** Chest 8, Shoulders 8, Back 8, Core 4, Glutes 12. Caps: Chest 16, Shoulders 16. Stats > Week shows Muscle sets near the top with Low / High.
+- Spec: `docs/superpowers/specs/2026-12-03-no-bench-upper-design.md`.
 
-## Probe results (headless Chrome, `docs/qa/p15_machines.py`)
-| Check | Result |
+## Probe results (headless Chrome)
+| Probe | Result |
 |---|---|
-| 4 alt lists match the spec | PASS |
-| 3 new moves: def, 3+3 cues of 3-8 words, TAGS, figure | PASS |
-| kcal group: hacksq BIG, gluteext and legcurl LIFT | PASS |
-| hacksq cap 30 kg | PASS |
-| Colour tokens, body background, `CSSV` helper | PASS |
-| Add sheet > Glutes lists all 3 | PASS |
-| Swap sheet shows Hack Squat first | PASS |
-| No "alt dropped" warnings, no console errors | PASS |
-| **Total** | **31 PASS, 0 FAIL** |
+| `docs/qa/p16_nobench.py`: 10 moves (def, cues 3-8 words, figure, no bench, floor max 14), 10 swap lists, DB Upper cards/sets/alts/time, plan warning, push/pull lists, floors in target, Stats Low + order, Add sheet filters and "No bench" tag, rules text, kcal group, version, no dropped alts, no console errors | **90 PASS, 0 FAIL** |
+| `docs/qa/p15_machines.py` (v3.12) | 30 PASS, 1 FAIL: the version check expects 3.12.0. Expected. |
 
-Screenshots checked: Glutes A main view, leg press Swap sheet, Add sheet (Glutes), figures at 210 px (hacksq vs anglepress, gluteext vs glutemach, legcurl vs proney).
+Screenshots checked: DB Upper day, Stats week, Add sheet (Push > Chest), Swap sheet (Push > Shoulder press), all 10 new figures next to kneepush and dber. One fix made: low-to-high fly end pose had the dumbbells on the face.
 
 ## Not tested
-- Old probe suites p1-p14 were lost with a cleared temp folder. Not rerun.
 - No real-device test.
+- Old probes p1-p14 are lost. Not rerun.

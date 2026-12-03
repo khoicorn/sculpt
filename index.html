@@ -309,7 +309,7 @@
   .seg button.on { background: var(--acc); color: var(--ink); }
 
   .wkbox { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
-  .wk { display: grid; grid-template-columns: 50px repeat(9, 1fr) 64px; gap: 3px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .wk { display: grid; grid-template-columns: 50px repeat(10, 1fr) 64px; gap: 3px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
   .wk:last-of-type { border-bottom: none; }
   .wk.head { padding-top: 0; }
   .wk .wh { font-size: 9px; letter-spacing: 0.08em; color: var(--dim); font-weight: 700; text-align: center; }
@@ -715,7 +715,9 @@
     <ul>
       <li>Gym: no barbell squat, no heavy deadlift.</li>
       <li>Leg press: light, feet high, stop at 90°.</li>
-      <li>Dumbbells overhead: seated, back on pad.</li>
+      <li>Dumbbells overhead: back on pad or wall.</li>
+      <li>Or half-kneeling: one arm, light.</li>
+      <li>Floor dumbbells: max 14 kg. Put down to stand.</li>
       <li>Exhale on every push. Never hold breath.</li>
       <li>Pressure or pain = stop, walk 2 min, swap.</li>
     </ul>
@@ -892,6 +894,35 @@ Object.assign(MOVES, {
     props: [...BENCH_HT, { t: 'db', j: 'W1' }] }
 });
 /* ===== END DB POSES ===== */
+/* ===== NO-BENCH POSES (v3.13) =====
+   floorpress, floorfly, wallpress, hkpress, slrear: on the mat (MAT rect). floorfly is seen from above like aroundw.
+   wallpress: sitting on the mat, back on a wall line. hkpress: near = down knee + working arm, free hand on the belly.
+   slrear: side-lying like dber, the straight top arm rises from the floor to the ceiling. ssrow: near = back leg + working arm,
+   far hand on the front thigh. leanlat: front view, far hand on a wall, body leaning away. pushup: plank on the toes. */
+const MAT = { t: 'rect', x: 8, y: 89, w: 66, h: 2 };
+Object.assign(MOVES, {
+  floorpress: { A: [22,86, 42,86, 58,72, 66,89, 30,89, 30,77], B: [22,86, 42,86, 58,72, 66,89, 23,73, 24,60],
+    props: [MAT, { t: 'db', j: 'W1' }, { t: 'db', j: 'W2' }] },
+  floorfly: { front: true, A: [50,34, 50,62, 41,74, 43,84, 30,40, 18,42, 59,74, 57,84, 70,40, 82,42], B: [50,34, 50,62, 41,74, 43,84, 39,40, 46,42, 59,74, 57,84, 61,40, 54,42],
+    props: [{ t: 'rect', x: 28, y: 14, w: 44, h: 76 }, { t: 'db', j: 'W1' }, { t: 'db', j: 'W2' }] },
+  pushup: { A: [68.4,62.9, 42.8,74.2, 25.4,81.9, 8,89.5, 68,76.5, 68,89.5], B: [73.6,82, 45.8,85.2, 26.9,87.3, 8,89.5, 60,80, 68,89.5],
+    props: [MAT] },
+  svend: { A: [50,24, 50,52, 51,71, 50,90, 48,37, 59,33], B: [50,24, 50,52, 51,71, 50,90, 62,17, 73,10.5],
+    props: [{ t: 'db', j: 'W1' }] },
+  lhfly: { front: true, A: [50,26, 50,54, 46,72, 46,90, 37,43, 33,55, 54,72, 54,90, 63,43, 67,55], B: [50,26, 50,54, 46,72, 46,90, 37,36, 44,30, 54,72, 54,90, 63,36, 56,30],
+    props: [{ t: 'db', j: 'W1' }, { t: 'db', j: 'W2' }] },
+  wallpress: { A: [23,60, 23,88, 38,74, 50,89, 27,72, 28,60], B: [23,60, 23,88, 38,74, 50,89, 24,47, 25,34],
+    props: [{ t: 'line', x1: 17, y1: 16, x2: 17, y2: 90 }, MAT, { t: 'db', j: 'W1' }, { t: 'db', j: 'W2' }] },
+  hkpress: { A: [41,43.5, 42,70.5, 42,89.5, 23,89.5, 43,57, 44,45, 61,70.5, 61,90, 46,56, 48,62], B: [41,43.5, 42,70.5, 42,89.5, 23,89.5, 42,30.5, 43,17.5, 61,70.5, 61,90, 46,56, 48,62],
+    props: [MAT, { t: 'db', j: 'W1' }] },
+  leanlat: { front: true, A: [46,27, 50,54, 46,72, 46,90, 36,42, 37,54, 54,72, 55,90, 66,30, 79,32], B: [46,27, 50,54, 46,72, 46,90, 24,28, 11,30, 54,72, 55,90, 66,30, 79,32],
+    props: [{ t: 'line', x1: 82, y1: 10, x2: 82, y2: 90 }, { t: 'db', j: 'W1' }] },
+  slrear: { A: [20,84, 45,84, 64,86.5, 83,88, 26,87, 32,89, 63.5,89, 82.5,89.5, 21,89.5, 10,83.5], B: [20,84, 45,84, 64,86.5, 83,88, 20,71, 20,58, 63.5,89, 82.5,89.5, 21,89.5, 10,83.5],
+    props: [MAT, { t: 'db', j: 'W1' }] },
+  ssrow: { A: [63.8,34.2, 44,54, 37,72, 31,90, 64,48, 64,61, 53,71, 55,90, 57,46, 50,58], B: [63.8,34.2, 44,54, 37,72, 31,90, 51,36, 52,49, 53,71, 55,90, 57,46, 50,58],
+    props: [{ t: 'db', j: 'W1' }] }
+});
+/* ===== END NO-BENCH POSES ===== */
 /* ===== MAT + BAND POSES (v3.8) =====
    Floor and band moves plus the 1-arm pulldown. Same joint order as MOVES.
    QUAD = all fours, side view (hands under shoulders, knees under hips): start of bandkick and birddog.
@@ -1043,22 +1074,22 @@ const PROGRAM = [
     { id: 'tue_cpress', hp: 1, hk: 'incpress', name: 'Incline DB Press', what: 'On a tilted bench, press dumbbells up.', vn: 'Bench 30° + 2 dumbbells', move: 'incpress', muscle: 'Upper chest', target: 'upper_chest', sets: 3, reps: 12, w: 6, pair: true, step: 1, max: 12, rest: 90,
       guide: { setup: ['Bench at 30°.', 'Dumbbells at chest. Elbows 45°.', 'Exhale. Press up.'], avoid: ['Bouncing at the bottom.', 'Arching the back.'] },
       grp: 'Chest press', alts: [{ hk: 'chestpress', name: 'Chest Press Machine', what: 'Sit and push handles forward.', vn: 'Máy đẩy ngực', move: 'chestpress', muscle: 'Upper chest', target: 'upper_chest', reps: 12, w: 15, step: 2.5, rest: 90,
-        guide: { setup: ['Set seat so handles sit just above nipple line.', 'Elbows 45° from body.', 'Exhale and push. No lockout.'], avoid: ['Handles below nipple line: works lower chest.', 'Flaring elbows out.', 'Holding breath.'] } }, 'squeeze', 'kneepush'] },
+        guide: { setup: ['Set seat so handles sit just above nipple line.', 'Elbows 45° from body.', 'Exhale and push. No lockout.'], avoid: ['Handles below nipple line: works lower chest.', 'Flaring elbows out.', 'Holding breath.'] } }, 'floorpress', 'squeeze', 'pushup', 'kneepush'] },
     { id: 'tue_pec', hk: 'pecdeck', name: 'Chest Fly Machine', what: 'Sit and hug the handles together in front of your chest.', vn: 'Máy ép ngực', move: 'pecdeck', muscle: 'Inner chest', target: 'inner_chest', sets: 4, reps: 12, repTop: 15, w: 15, step: 2.5, rest: 90,
       guide: { setup: ['Seat so handles are at chest height.', 'Back on pad. Slight elbow bend.', 'Exhale. Hug handles together. Squeeze 1 s.'], avoid: ['Shoulders rolling forward.', 'Arms going too far back.'] },
       grp: 'Chest fly', alts: [{ hk: 'incfly', name: 'Incline DB Fly', what: 'On a tilted bench, open arms wide, then hug in.', vn: 'Bench 30° + 2 dumbbells', move: 'incfly', muscle: 'Inner + upper chest', target: 'inner_chest', reps: 12, repTop: 15, w: 4, pair: true, step: 1, rest: 90,
-        guide: { setup: ['Bench at 30°. Dumbbells above chest.', 'Slight elbow bend. Open wide to stretch.', 'Hug back in. Squeeze 1 s.'], avoid: ['Straight arms (elbow strain).', 'Going too heavy.'] } }, 'squeeze', 'cablefly_lh_l'] },
+        guide: { setup: ['Bench at 30°. Dumbbells above chest.', 'Slight elbow bend. Open wide to stretch.', 'Hug back in. Squeeze 1 s.'], avoid: ['Straight arms (elbow strain).', 'Going too heavy.'] } }, 'squeeze', 'cablefly_lh_l', 'floorfly', 'svend'] },
     { id: 'tue_spress', hk: 'shoulderpress', name: 'Shoulder Press Machine', what: 'Sit and push handles overhead.', vn: 'Máy đẩy vai', move: 'shoulderpress', muscle: 'Shoulders', target: 'side_delt', sets: 3, reps: 10, w: 10, step: 2.5, rest: 120,
       guide: { setup: ['Seat: handles at ear height.', 'Back flat on pad.', 'Exhale and press up.'], avoid: ['Holding breath.', 'Arching off the pad.'] },
-      grp: 'Shoulder press', alts: [{ hk: 'dbspress', name: 'Seated DB Shoulder Press', what: 'Sit upright. Press dumbbells overhead.', vn: 'Bench upright + 2 dumbbells', move: 'dbspress', muscle: 'Shoulders', target: 'side_delt', reps: 10, w: 4, pair: true, step: 1, rest: 120,
-        guide: { setup: ['Bench upright. Back on pad.', 'Dumbbells at ear height.', 'Exhale. Press up.'], avoid: ['Arching the back.', 'Banging dumbbells together.'] } }, 'arnold'] },
+      grp: 'Shoulder press', alts: ['wallpress', { hk: 'dbspress', name: 'Seated DB Shoulder Press', what: 'Sit upright. Press dumbbells overhead.', vn: 'Bench upright + 2 dumbbells', move: 'dbspress', muscle: 'Shoulders', target: 'side_delt', reps: 10, w: 4, pair: true, step: 1, rest: 120,
+        guide: { setup: ['Bench upright. Back on pad.', 'Dumbbells at ear height.', 'Exhale. Press up.'], avoid: ['Arching the back.', 'Banging dumbbells together.'] } }, 'arnold', 'hkpress'] },
     { id: 'tue_latm', hp: 1, hk: 'latmach', name: 'Lateral Raise Machine', what: 'Sit and lift the arm pads out to the sides.', vn: 'Máy tập vai', move: 'latmach', muscle: 'Side shoulder', target: 'side_delt', sets: 4, reps: 15, repTop: 20, w: 5, step: 2.5, rest: 90,
       guide: { setup: ['Seat so shoulders line up with the pivot.', 'Pads on the outside of the elbows.', 'Lift to shoulder height. Lower in 3 s.'], avoid: ['Shrugging shoulders up.', 'Leaning back.'] },
       grp: 'Side delts', alts: [{ hk: 'latraise', name: 'DB Lateral Raise', what: 'Lift dumbbells out to the sides.', vn: '2 light dumbbells', move: 'latraise', muscle: 'Side shoulder', target: 'side_delt', reps: 15, repTop: 20, w: 3, pair: true, step: 1, rest: 90,
-        guide: { setup: ['Stand tall. Slight forward lean.', 'Lead with elbows to shoulder height.', 'Lower in 3 s.'], avoid: ['Shrugging shoulders up.', 'Swinging the body.'] } }, 'lyinglat', 'cablelat'] },
+        guide: { setup: ['Stand tall. Slight forward lean.', 'Lead with elbows to shoulder height.', 'Lower in 3 s.'], avoid: ['Shrugging shoulders up.', 'Swinging the body.'] } }, 'leanlat', 'lyinglat', 'cablelat'] },
     { id: 'tue_face', hk: 'facepull', name: 'Cable Face Pull', what: 'Pull a rope toward your face, elbows high.', vn: 'Cable + rope, high', move: 'facepull', muscle: 'Rear shoulder', target: 'rear_delt', sets: 3, reps: 15, w: 10, step: 2.5, rest: 90,
       guide: { setup: ['Rope at forehead height.', 'Pull to forehead. Elbows high.', 'Thumbs back. Squeeze 1 s.'], avoid: ['Leaning back.', 'Elbows dropping low.'] },
-      grp: 'Rear delts', alts: [{ hk: 'reardelt', name: 'Rear-Delt DB Fly', what: 'Chest on a bench. Lift dumbbells out to the sides.', vn: 'Incline bench + 2 dumbbells', move: 'reardelt', muscle: 'Rear shoulder', target: 'rear_delt', reps: 15, repTop: 20, w: 3, pair: true, step: 1, rest: 90,
+      grp: 'Rear delts', alts: ['slrear', { hk: 'reardelt', name: 'Rear-Delt DB Fly', what: 'Chest on a bench. Lift dumbbells out to the sides.', vn: 'Incline bench + 2 dumbbells', move: 'reardelt', muscle: 'Rear shoulder', target: 'rear_delt', reps: 15, repTop: 20, w: 3, pair: true, step: 1, rest: 90,
         guide: { setup: ['Chest on incline bench.', 'Arms hang. Slight elbow bend.', 'Lift out to shoulder height.'], avoid: ['Swinging.', 'Shrugging.'] } }, 'incy', 'dber', 'proney'] }
   ]},
   { id: 'thu', tab: 'GLU B', tt: 'Lift', type: 'lift', title: 'Glutes B', sub: 'Side glutes + hamstrings.', warm: 'Rowing 5 min, damper 3. Can chat.', items: [
@@ -1091,21 +1122,21 @@ const PROGRAM = [
         guide: { setup: ['Handle on high cable. Half kneel.', 'Same-side knee down, arm reaching up.', 'Exhale. Elbow down to your ribs.'], avoid: ['Twisting toward the cable.', 'Shrugging the shoulder up.'] } }] },
     { id: 'fri_row', hp: 1, hk: 'cablerow', name: 'Seated Cable Row', what: 'Sit and pull a handle to your belly.', vn: 'Máy ngồi kéo cáp', move: 'cablerow', muscle: 'Mid back (posture)', target: 'upper_back', sets: 4, reps: 12, w: 20, step: 2.5, rest: 90,
       guide: { setup: ['Sit tall. Feet on plate. Knees soft.', 'Exhale. Pull handle to lower ribs.', 'Squeeze shoulder blades 1 s.'], avoid: ['Rounding forward.', 'Rocking back.'] },
-      grp: 'Row', alts: ['csrow', { hk: 'dbrow', name: 'Single-Arm DB Row', what: 'One hand on a bench. Pull a dumbbell to your hip.', vn: 'Bench + 1 dumbbell', move: 'dbrow', muscle: 'Mid back (posture)', target: 'upper_back', reps: 12, w: 10, step: 2, rest: 90, side: true,
+      grp: 'Row', alts: ['ssrow', 'csrow', { hk: 'dbrow', name: 'Single-Arm DB Row', what: 'One hand on a bench. Pull a dumbbell to your hip.', vn: 'Bench + 1 dumbbell', move: 'dbrow', muscle: 'Mid back (posture)', target: 'upper_back', reps: 12, w: 10, step: 2, rest: 90, side: true,
         guide: { setup: ['Hand on bench. Back flat.', 'Dumbbell hangs under shoulder.', 'Pull elbow to hip. Exhale.'], avoid: ['Twisting the body.', 'Jerking the weight.'] } }] },
     { id: 'fri_apu', hk: 'assistpu', name: 'Assisted Pull Up', what: 'Kneel on a pad that helps lift you to the bar.', vn: 'Máy hít xà đơn trợ lực', move: 'assistpu', muscle: 'Lats (back width)', target: 'lats', sets: 2, reps: 8, w: 50, assist: true, step: 5, rest: 120,
       guide: { setup: ['Assist ≈ your weight − 20 kg. More = easier.', 'Knees on pad. Full hang.', 'Pull chin over bar. Exhale.'], avoid: ['Swinging.', 'Half reps.'] },
       grp: 'Vertical pull', alts: ['cablepd1', 'pullover'] },
     { id: 'fri_face', hk: 'facepull', name: 'Cable Face Pull', what: 'Pull a rope toward your face, elbows high.', vn: 'Cable + rope, high', move: 'facepull', muscle: 'Rear shoulder', target: 'rear_delt', sets: 3, reps: 15, w: 10, step: 2.5, rest: 90,
       guide: { setup: ['Rope at forehead height.', 'Pull to forehead. Elbows high.', 'Thumbs back. Squeeze 1 s.'], avoid: ['Leaning back.', 'Elbows dropping.'] },
-      grp: 'Rear delts', alts: ['reardelt', 'incy', 'dber', 'proney'] },
+      grp: 'Rear delts', alts: ['slrear', 'reardelt', 'incy', 'dber', 'proney'] },
     { id: 'fri_fly', hk: 'incfly_l', name: 'Incline DB Fly · Easy', what: 'On a tilted bench, open arms wide, then hug in.', vn: 'Bench 30° + 2 dumbbells', move: 'incfly', muscle: 'Inner + upper chest', target: 'inner_chest', sets: 3, reps: 15, repTop: 20, w: 3, pair: true, step: 1, rest: 90,
       guide: { setup: ['Bench at 30°.', 'Lighter than Push day.', 'Squeeze at the top 1 s.'], avoid: ['Straight arms.', 'Bouncing.'] },
-      grp: 'Chest fly', alts: ['aroundw', { hk: 'cablefly_lh_l', name: 'Low-to-High Cable Fly', what: 'Pull low cables up and in to chin height.', vn: 'Cable, both sides low', move: 'cablefly', muscle: 'Upper chest', target: 'upper_chest', reps: 15, repTop: 20, w: 2.5, step: 2.5, rest: 90,
+      grp: 'Chest fly', alts: ['floorfly', 'lhfly', 'aroundw', { hk: 'cablefly_lh_l', name: 'Low-to-High Cable Fly', what: 'Pull low cables up and in to chin height.', vn: 'Cable, both sides low', move: 'cablefly', muscle: 'Upper chest', target: 'upper_chest', reps: 15, repTop: 20, w: 2.5, step: 2.5, rest: 90,
         guide: { setup: ['Both cables at lowest point. Stand in the middle.', 'Slight elbow bend. Hands low and wide.', 'Exhale. Sweep up and in to chin. Squeeze.'], avoid: ['Bending elbows into a press.', 'Leaning back.'] } }] },
     { id: 'fri_lat', hk: 'latraise', name: 'DB Lateral Raise', what: 'Lift dumbbells out to the sides.', vn: '2 light dumbbells', move: 'latraise', muscle: 'Side shoulder', target: 'side_delt', sets: 3, reps: 15, repTop: 20, w: 3, pair: true, step: 1, rest: 90,
       guide: { setup: ['Slight forward lean.', 'Lead with elbows.', 'Lower in 3 s.'], avoid: ['Shrugging.', 'Swinging.'] },
-      grp: 'Side delts', alts: ['lyinglat', { hk: 'cablelat', name: 'Cable Lateral Raise', what: 'One arm lifts a low cable out to the side.', vn: 'Cable, low', move: 'cablelat', muscle: 'Side shoulder', target: 'side_delt', reps: 15, repTop: 20, w: 2.5, step: 2.5, rest: 90, side: true,
+      grp: 'Side delts', alts: ['leanlat', 'lyinglat', { hk: 'cablelat', name: 'Cable Lateral Raise', what: 'One arm lifts a low cable out to the side.', vn: 'Cable, low', move: 'cablelat', muscle: 'Side shoulder', target: 'side_delt', reps: 15, repTop: 20, w: 2.5, step: 2.5, rest: 90, side: true,
         guide: { setup: ['Cable at lowest point.', 'Stand side-on. Handle in far hand.', 'Lift to shoulder height.'], avoid: ['Leaning away.', 'Shrugging.'] } }, 'latmach'] }
   ]},
   { id: 'wed', tab: 'PUMP', tt: 'Class', type: 'class', title: 'New Pump', after: 'finisher', warm: 'Walk 5 min, flat, easy.', warmMin: 5, items: [
@@ -1131,7 +1162,7 @@ const PROGRAM = [
     /* posture + glute med after the walk-down: no cardio, easy moves */
     { id: 'sat_fp', hk: 'facepull_l', name: 'Cable Face Pull', what: 'Pull a rope toward your face, elbows high.', vn: 'Cable + rope, high', move: 'facepull', muscle: 'Rear shoulder', target: 'rear_delt', sets: 2, reps: 15, w: 7.5, step: 2.5, rest: 90,
       guide: { setup: ['Rope at forehead height.', 'Pull to forehead. Elbows high.', 'Thumbs back. Squeeze 1 s.'], avoid: ['Leaning back.', 'Elbows dropping low.'] },
-      grp: 'Rear delts', alts: ['reardelt', 'incy', 'dber', 'proney'] },
+      grp: 'Rear delts', alts: ['slrear', 'reardelt', 'incy', 'dber', 'proney'] },
     { id: 'sat_sl', hk: 'sidelying', name: 'Side-Lying Leg Raise', what: 'Lie on your side. Lift the top leg up.', vn: 'Mat', move: 'sidelying', muscle: 'Glute med (side)', target: 'glute_med', sets: 2, reps: 15, noW: 'Body', rest: 90, side: true,
       guide: { setup: ['Lie on side. Bottom knee bent.', 'Top toes point slightly down.', 'Lift slow to 45°. Pause 1 s.'], avoid: ['Rolling backward.', 'Lifting too high.'] },
       grp: 'Side glutes', alts: ['abductor_f', 'abd', 'latwalk'] },
@@ -1178,6 +1209,8 @@ const LIBRARY = [
     guide: { setup: ['Mini band around both wrists.', 'Elbows bent 90°, tucked at sides.', 'Rotate hands out. Pause 1 s.'], avoid: ['Elbows leaving your sides.', 'Leaning back to cheat.'] } },
   { hk: 'kneepush', name: 'Knee Push-Up', what: 'Push-up with knees on the mat.', vn: 'Mat', move: 'kneepush', muscle: 'Chest', target: 'inner_chest', sets: 3, reps: 8, repTop: 12, noW: 'Body', rest: 90,
     guide: { setup: ['Hands a bit wider than shoulders.', 'Straight line knees to head.', 'Lower slow. Exhale, push up.'], avoid: ['Hips sagging or piking up.', 'Elbows flaring out wide.', 'Holding breath at the bottom.'] } },
+  { hk: 'pushup', name: 'Push-Up', what: 'Full push-up on toes. Body in one line.', vn: 'Mat', move: 'pushup', muscle: 'Chest', target: 'inner_chest', sets: 3, reps: 8, repTop: 12, noW: 'Body', rest: 90,
+    guide: { setup: ['Hands a bit wider than shoulders.', 'Straight line heels to head.', 'Lower slow. Exhale, push up.'], avoid: ['Hips sagging or piking up.', 'Holding breath at the bottom.', 'Too hard? Knee push-up first.'] } },
   { hk: 'revlunge', name: 'Reverse Lunge', what: 'Step one leg back, drop the knee, step back up.', vn: 'Bodyweight', move: 'revlunge', muscle: 'Glutes', target: 'glute_max', sets: 3, reps: 12, noW: 'Body', rest: 90, side: true,
     guide: { setup: ['Stand tall. Hands on hips.', 'Big step back. Back knee near floor.', 'Push through front heel to stand.'], avoid: ['Front knee caving in.', 'Short step.'] } }
 ];
@@ -1222,7 +1255,26 @@ const DBLIB = [
   { hk: 'kstrdl', name: 'DB Kickstand RDL', what: 'Back toe down for balance. Hinge on the front leg.', vn: '2 dumbbells', move: 'kstrdl', muscle: 'Glute + hamstring', target: 'glute_max', sets: 3, reps: 10, repTop: 12, w: 6, pair: true, step: 2, max: 10, rest: 120, side: true, hinge: 1,
     guide: { setup: ['Front foot flat. Back toes by front heel.', 'Most weight on the front leg.', 'Hips back, back flat. Exhale, stand.'], avoid: ['Rounding the back.', 'Pushing up with the back leg.', 'Holding breath. Stay light.'] } },
   { hk: 'slthrust', name: 'Single-Leg DB Hip Thrust', what: 'Upper back on a bench. Lift hips on one leg.', vn: 'Bench + 1 dumbbell', move: 'slthrust', muscle: 'Glute max', target: 'glute_max', sets: 3, reps: 10, repTop: 12, w: 4, step: 2, max: 12, rest: 90, side: true,
-    guide: { setup: ['Upper back on bench edge. Foot flat.', 'Dumbbell on working hip. Other knee up.', 'Exhale. Drive heel, hips up. Hold 1 s.'], avoid: ['Hips tilting to one side.', 'Arching the lower back on top.', 'Holding breath at the top.'] } }
+    guide: { setup: ['Upper back on bench edge. Foot flat.', 'Dumbbell on working hip. Other knee up.', 'Exhale. Drive heel, hips up. Hold 1 s.'], avoid: ['Hips tilting to one side.', 'Arching the lower back on top.', 'Holding breath at the top.'] } },
+  /* v3.13 no-bench moves (PT A + PT B): dumbbells on the mat, against a wall or standing. Floor moves max 14 kg a hand. */
+  { hk: 'floorpress', name: 'DB Floor Press', what: 'Lie on the mat. Press dumbbells up.', vn: 'Mat + 2 dumbbells', move: 'floorpress', muscle: 'Mid chest', target: 'inner_chest', sets: 3, reps: 10, repTop: 12, w: 8, pair: true, step: 2, max: 14, rest: 120,
+    guide: { setup: ['Sit, dumbbells on thighs. Roll back.', 'Knees bent. Elbows 45° from body.', 'Exhale. Press up.'], avoid: ['Bouncing elbows off the floor.', 'Arching the lower back.', 'Over 14 kg: hard to get up.'] } },
+  { hk: 'floorfly', name: 'DB Floor Fly', what: 'Lie on the mat. Open arms, then hug up.', vn: 'Mat + 2 dumbbells', move: 'floorfly', muscle: 'Inner chest', target: 'inner_chest', sets: 3, reps: 12, repTop: 15, w: 4, pair: true, step: 1, max: 8, rest: 90,
+    guide: { setup: ['Lie on mat, knees bent.', 'Palms face in. Elbows soft.', 'Exhale. Hug dumbbells up over chest.'], avoid: ['Dropping arms hard to the floor.', 'Locking the elbows straight.'] } },
+  { hk: 'svend', name: 'Standing DB Squeeze Raise', what: 'Squeeze 1 dumbbell between palms. Raise to eyes.', vn: '1 dumbbell', move: 'svend', muscle: 'Upper chest', target: 'upper_chest', sets: 3, reps: 12, repTop: 15, w: 4, step: 1, max: 8, rest: 90,
+    guide: { setup: ['Stand tall. One dumbbell between flat palms.', 'Press palms together the whole set.', 'Exhale. Raise to eye level.'], avoid: ['Leaning back to lift.', 'Shrugging shoulders up.'] } },
+  { hk: 'lhfly', name: 'Standing Low-to-High DB Fly', what: 'Sweep light dumbbells up and in to chin.', vn: '2 light dumbbells', move: 'lhfly', muscle: 'Upper chest', target: 'upper_chest', sets: 3, reps: 12, repTop: 15, w: 3, pair: true, step: 1, max: 6, rest: 90,
+    guide: { setup: ['Stand tall. Dumbbells by hips.', 'Palms forward. Slight elbow bend.', 'Exhale. Sweep up and in to chin.'], avoid: ['Leaning back to swing.', 'Shrugging shoulders to ears.'] } },
+  { hk: 'wallpress', name: 'Wall-Seated DB Press', what: 'Sit on the mat, back on a wall. Press up.', vn: 'Mat + wall + 2 dumbbells', move: 'wallpress', muscle: 'Shoulders', target: 'side_delt', sets: 3, reps: 10, repTop: 12, w: 6, pair: true, step: 1, max: 12, rest: 120,
+    guide: { setup: ['Sit on mat, back flat on wall.', 'Knees bent. Dumbbells at shoulders, palms in.', 'Exhale. Press up.'], avoid: ['Low back leaving the wall.', 'Pushing the head forward.', 'Holding breath at the top.'] } },
+  { hk: 'hkpress', name: 'Half-Kneeling 1-Arm DB Press', what: 'One knee down. Press one dumbbell overhead.', vn: 'Mat + 1 dumbbell', move: 'hkpress', muscle: 'Shoulders', target: 'side_delt', sets: 3, reps: 10, repTop: 12, w: 5, step: 1, max: 10, rest: 120, side: true,
+    guide: { setup: ['Kneel on one knee. Glute gently tight.', 'Dumbbell on the down-knee side. Palm in.', 'Free hand on ribs. Exhale, press up.'], avoid: ['Leaning or arching to finish.', 'Ribs popping up at the top.', 'Holding breath at the top.'] } },
+  { hk: 'leanlat', name: 'Leaning 1-Arm Lateral Raise', what: 'Hold a wall, lean away. Raise one dumbbell out.', vn: 'Wall + 1 dumbbell', move: 'leanlat', muscle: 'Side shoulder', target: 'side_delt', sets: 3, reps: 12, repTop: 15, w: 3, step: 1, max: 7, rest: 90, side: true,
+    guide: { setup: ['Hold the wall. Lean away a little.', 'Lead with the elbow to shoulder height.', 'Exhale up. Lower in 3 s.'], avoid: ['Swinging with the body.', 'Raising above shoulder height.', 'Shrugging toward the ear.'] } },
+  { hk: 'slrear', name: 'Side-Lying Rear-Delt Raise', what: 'Lie on your side. Raise one dumbbell to the ceiling.', vn: 'Mat + 1 light dumbbell', move: 'slrear', muscle: 'Rear shoulder', target: 'rear_delt', sets: 3, reps: 12, repTop: 15, w: 2, step: 1, max: 5, rest: 90, side: true,
+    guide: { setup: ['Lie on side, head on arm.', 'Top arm straight in front of chest.', 'Exhale. Raise to the ceiling.'], avoid: ['Rolling the body back.', 'Bending the elbow to cheat.'] } },
+  { hk: 'ssrow', name: 'Split-Stance 1-Arm DB Row', what: 'Hand on front thigh. Row one dumbbell to your hip.', vn: '1 dumbbell, standing', move: 'ssrow', muscle: 'Lats + mid back', target: 'lats', sets: 3, reps: 10, repTop: 12, w: 10, step: 2, max: 18, rest: 90, side: true,
+    guide: { setup: ['Staggered stance. Hand on front thigh.', 'Flat back. Chest about 45° down.', 'Exhale. Pull elbow to hip.'], avoid: ['Rounding the lower back.', 'Twisting the body to lift.'] } }
 ];
 /* Mat + Band day: LIBRARY moves with this day's ids, sets and alts. PT order: floor, all fours, kneeling, then standing (stand up once).
    home = Add sheet shows only band and mat moves, swap rows ask no question, Guide has no "My gym has no" button.
@@ -1239,7 +1291,20 @@ PROGRAM.push({ id: 'mat', tab: 'MAT', tt: 'Lift', type: 'lift', title: 'Mat + Ba
   matItem('lunge', 'revlunge', 'Lunge', ['bandrdl'], 3, { hp: 1, guide: { setup: ['Stand up slowly. Light hand on wall.'].concat(LIBDEF.revlunge.guide.setup.slice(1)), avoid: LIBDEF.revlunge.guide.avoid } }),
   matItem('pull', 'pullapart', 'Rear delts', ['bander', 'proney'], 2)
 ]});
-const ORDER = ['mon', 'tue', 'thu', 'fri', 'mat', 'wed', 'sat', 'sun', 'walk'];
+/* v3.13 Dumbbell Upper: benches busy. Dumbbells + mat + wall + a standing spot. PT B order: mat by the wall for cards 1-4,
+   stand up once for 5-6. Push 8 sets : pull 6. nobench = alts and the Add sheet keep no-bench moves only (noBench). */
+const DBDEF = {}; DBLIB.forEach(d => DBDEF[d.hk] = d);
+DBDEF.latraise = PROGRAM.find(d => d.id === 'fri').items.find(it => it.hk === 'latraise');
+const dbuItem = (id, hk, grp, alts, sets, o) => Object.assign({}, DBDEF[hk], { id: 'dbu_' + id, sets, grp, alts }, o);
+PROGRAM.push({ id: 'dbu', tab: 'DB UP', tt: 'Lift', type: 'lift', title: 'Dumbbell Upper', sub: 'No bench. Mat, wall, dumbbells.', warm: 'Arm circles 1 min. 1 light set first.', nobench: 1, items: [
+  dbuItem('press', 'floorpress', 'Chest press', ['pushup', 'kneepush'], 3, { hp: 1 }),
+  dbuItem('spress', 'wallpress', 'Shoulder press', ['hkpress'], 3),
+  dbuItem('fly', 'floorfly', 'Chest fly', ['svend', 'lhfly'], 2),
+  dbuItem('rear', 'slrear', 'Rear delts', ['dber', 'proney'], 3),
+  dbuItem('row', 'ssrow', 'Row', ['proney'], 3),
+  dbuItem('lat', 'latraise', 'Side delts', ['leanlat'], 3, { hp: 1 })
+]});
+const ORDER = ['mon', 'tue', 'thu', 'fri', 'dbu', 'mat', 'wed', 'sat', 'sun', 'walk'];
 /* the standard week before v3.11, Mon..Sun: Glutes A, Push, Yoga, Glutes B, Pull, Pump, Rest. Past weeks keep it (normPlanner).
    v3.11 weeks come from template(): Mon Push/Pull, Tue Rest, Wed Pump, Thu Combat, Fri Flex, Sat Pump, Sun Rest */
 const OLD_STANDARD = ['mon', 'tue', 'sun', 'thu', 'fri', 'wed', 'rest'];
@@ -1269,10 +1334,10 @@ const TAGS = {
   shoulderpress: { p: 'Shoulders', s: [], pl: 'Machine' },
   dbspress:      { p: 'Shoulders', s: [], pl: 'Dumbbell' },
   latmach:       { p: 'Shoulders', s: [], pl: 'Machine' },
-  latraise:      { p: 'Shoulders', s: [], pl: 'Dumbbell' },
+  latraise:      { p: 'Shoulders', s: [], pl: 'Dumbbell', nb: 1 },
   facepull:      { p: 'Shoulders', s: ['Back'], pl: 'Cable', lv: 'facepull_l' },
   reardelt:      { p: 'Shoulders', s: ['Back'], pl: 'Dumbbell', l: 1 },
-  rdl:           { p: 'Glutes', s: ['Legs'], pl: 'Dumbbell', hinge: 1 },
+  rdl:           { p: 'Glutes', s: ['Legs'], pl: 'Dumbbell', hinge: 1, nb: 1 },
   pullthrough:   { p: 'Glutes', s: ['Legs'], pl: 'Cable', hinge: 1 },
   bss:           { p: 'Glutes', s: ['Legs'], pl: 'Dumbbell' },
   revlunge:      { p: 'Glutes', s: ['Legs'], pl: 'Mat' },
@@ -1315,14 +1380,25 @@ const TAGS = {
   pullover:      { p: 'Back', s: ['Chest'], pl: 'Dumbbell' },
   csrow:         { p: 'Back', s: [], pl: 'Dumbbell' },
   incy:          { p: 'Back', s: ['Shoulders'], pl: 'Dumbbell', l: 1 },
-  dber:          { p: 'Shoulders', s: ['Back'], pl: 'Dumbbell', l: 1 },
+  dber:          { p: 'Shoulders', s: ['Back'], pl: 'Dumbbell', l: 1, nb: 1 },
   arnold:        { p: 'Shoulders', s: [], pl: 'Dumbbell' },
   lyinglat:      { p: 'Shoulders', s: [], pl: 'Dumbbell' },
   squeeze:       { p: 'Chest', s: ['Shoulders'], pl: 'Dumbbell' },
   aroundw:       { p: 'Chest', s: ['Back'], pl: 'Dumbbell', l: 1 },
-  suitcase:      { p: 'Core', s: [], pl: 'Dumbbell' },
-  kstrdl:        { p: 'Glutes', s: ['Legs'], pl: 'Dumbbell', hinge: 1 },
+  suitcase:      { p: 'Core', s: [], pl: 'Dumbbell', nb: 1 },
+  kstrdl:        { p: 'Glutes', s: ['Legs'], pl: 'Dumbbell', hinge: 1, nb: 1 },
   slthrust:      { p: 'Glutes', s: [], pl: 'Dumbbell' },
+  /* v3.13 no-bench moves. nb = dumbbells with no bench or machine (standing, wall or mat) */
+  floorpress:    { p: 'Chest', s: ['Shoulders'], pl: 'Dumbbell', nb: 1 },
+  floorfly:      { p: 'Chest', s: [], pl: 'Dumbbell', l: 1, nb: 1 },
+  svend:         { p: 'Chest', s: ['Shoulders'], pl: 'Dumbbell', l: 1, nb: 1 },
+  lhfly:         { p: 'Chest', s: ['Shoulders'], pl: 'Dumbbell', l: 1, nb: 1 },
+  pushup:        { p: 'Chest', s: ['Shoulders'], pl: 'Mat' },
+  wallpress:     { p: 'Shoulders', s: [], pl: 'Dumbbell', nb: 1 },
+  hkpress:       { p: 'Shoulders', s: ['Core'], pl: 'Dumbbell', nb: 1 },
+  leanlat:       { p: 'Shoulders', s: [], pl: 'Dumbbell', l: 1, nb: 1 },
+  slrear:        { p: 'Shoulders', s: ['Back'], pl: 'Dumbbell', l: 1, nb: 1 },
+  ssrow:         { p: 'Back', s: [], pl: 'Dumbbell', nb: 1 },
   /* retired band moves (v3.10): old history only, not pickable */
   bandbridge:    { p: 'Glutes', s: [], pl: 'Long band', l: 1, old: 1 },
   bandkick:      { p: 'Glutes', s: [], pl: 'Long band', old: 1 },
@@ -1338,8 +1414,8 @@ const TAGS = {
 };
 /* class minutes for old sessions that have no cmin */
 const CLSMIN = { wed: 45, sat: 45, sun: 60 };
-const ABBR = { mon: 'GA', tue: 'PU', thu: 'GB', fri: 'PL', mat: 'MB', wed: 'PM', sat: 'CB', sun: 'YG', walk: 'WK' };
-const LIFTS = ['mon', 'tue', 'thu', 'fri'];
+const ABBR = { mon: 'GA', tue: 'PU', thu: 'GB', fri: 'PL', dbu: 'DU', mat: 'MB', wed: 'PM', sat: 'CB', sun: 'YG', walk: 'WK' };
+const LIFTS = ['mon', 'tue', 'thu', 'fri', 'dbu'];
 const DAYS = {}; PROGRAM.forEach(d => DAYS[d.id] = d);
 /* ===== weekly planner ids =====
    A plan slot is a workout id (DAYS) or one of: rest, off (day off / social plans), flex (Friday, nothing picked yet).
@@ -1347,7 +1423,7 @@ const DAYS = {}; PROGRAM.forEach(d => DAYS[d.id] = d);
 const isWk = id => typeof id === 'string' && !!DAYS[id];
 const planOk = id => isWk(id) || id === 'rest' || id === 'off' || id === 'flex';
 const FRI = 4, WEEK_A = '2026-11-09';   /* WEEK_A: a Monday of an A week (Mon = Push) */
-const FRIPICK = ['flex', 'rest', 'off', 'walk', 'mat', 'mon', 'thu', 'tue', 'fri'];
+const FRIPICK = ['flex', 'rest', 'off', 'walk', 'mat', 'mon', 'thu', 'tue', 'fri', 'dbu'];
 const GOALS = [['glutes', 'Glute growth'], ['upper', 'Upper balance'], ['general', 'General fitness'], ['cond', 'Conditioning'], ['recovery', 'Recovery']];
 /* readiness: r = feel, s = soreness, z = where (when high) */
 const RD = { r: ['good', 'ok', 'poor'], s: ['none', 'mild', 'high'], z: ['lower', 'upper', 'both'] };
@@ -1369,6 +1445,8 @@ DBLIB.forEach(d => HKDEF[d.hk] = d);
 RETIRED.forEach(d => { if (!HKDEF[d.hk]) HKDEF[d.hk] = d; });
 const canon = hk => (TAGS[hk] && TAGS[hk].to) || hk;
 const HOMEPL = ['Mini band', 'Long band', 'Mat'];
+/* v3.13: no bench, no machine: dumbbells standing or on the mat (TAGS nb), or mat moves. Used by nobench days. */
+const noBench = hk => { const t = TAGS[hk]; return !!t && !t.bar && (!!t.nb || t.pl === 'Mat'); };
 /* the fields an alt brings into a slot (the slot gives id, sets, hp) */
 const ALTF = ['hk', 'name', 'what', 'vn', 'move', 'muscle', 'target', 'reps', 'repTop', 'w', 'step', 'max', 'pair', 'assist', 'noW', 'side', 'unit', 'hinge', 'guide', 'rest'];
 /* alts of an exercise card, best first: an hk or { hk, ...overrides }, resolved here to a copy of those fields.
@@ -1381,7 +1459,7 @@ PROGRAM.forEach(d => d.items.forEach(it => {
     const hk = typeof e === 'string' ? e : e && e.hk, b = HKDEF[hk], t = TAGS[hk], m = b && Object.assign({}, b, typeof e === 'string' ? {} : e);
     const a = m && ALTF.reduce((o, k) => { if (m[k] !== undefined) o[k] = m[k]; return o; }, {});
     const why = !a ? 'no def' : hk === it.hk ? 'main hk' : seen.has(canon(hk)) ? 'twice' : !t ? 'no TAGS' : !MOVES[a.move] ? 'no figure'
-      : d.type === 'class' && !t.l && !t.to ? 'not light' : d.home && (!HOMEPL.includes(t.pl) || t.bar) ? 'not home' : '';
+      : d.type === 'class' && !t.l && !t.to ? 'not light' : d.home && (!HOMEPL.includes(t.pl) || t.bar) ? 'not home' : d.nobench && !noBench(hk) ? 'needs bench' : '';
     if (why) { console.warn('SCULPT alt dropped: ' + it.id + ' ' + hk + ' (' + why + ')'); return; }
     seen.add(canon(hk)); out.push(a);
   });
@@ -1903,6 +1981,12 @@ function liveCat(day) {
     CATS_R.forEach(c => { done[c] += nd * wOf(c0.hk, c) + od.reduce((a, o) => a + o.done.length * wOf(o.c.hk, c), 0); pend[c] += np * wOf(c0.hk, c); }); });
   return { done, pend };
 }
+/* v3.13 weekly floors (PT A + PT B): weighted sets a week each muscle should reach, whatever the plan.
+   The week target is max(planned, floor); under it the Stats row says Low. Legs has none. */
+const FLOOR = { Glutes: 12, Chest: 8, Back: 8, Shoulders: 8, Core: 4 };   /* Glutes = GL.lo */
+/* weekly max: more adds fatigue, not muscle (hyperthyroid recovery). Over it: row says High, picker stops recommending it.
+   Glutes keep their own ceiling (GL.max, with Pump exposure) in the weekly quest. */
+const CAP = { Chest: 16, Shoulders: 16 };
 /* target, done, still planned and gap per category for week ws; day = today's open day (picker) or null (Stats) */
 function weekCat(ws, day) {
   const we = addDays(ws, 6), plan = planFor(ws), st = planStatus(ws), cw = weekStart(), ti = todayIdx();
@@ -1911,7 +1995,7 @@ function weekCat(ws, day) {
   if (ws === cw) { for (let j = day ? ti + 1 : ti; j < 7; j++) if (isWk(plan[j]) && !st.done[j]) fut.push(plan[j]); if (day) { const k = fut.indexOf(day.id); if (k >= 0) fut.splice(k, 1); } }
   else if (ws > cw) fut = plan.filter(isWk);
   CATS_R.forEach(c => {
-    T[c] = plan.reduce((a, id) => a + plannedSets(id, c), 0);
+    T[c] = Math.max(plan.reduce((a, id) => a + plannedSets(id, c), 0), FLOOR[c] || 0);   /* v3.13: never below the weekly floor */
     if (live) D[c] += live.done[c];
     L[c] = fut.reduce((a, id) => a + plannedSets(id, c), 0) + (live ? live.pend[c] : 0);
     G[c] = T[c] - D[c] - L[c];
@@ -1997,7 +2081,7 @@ function glutesTomorrow() {
 }
 const lightOnly = day => day.type === 'class';
 /* short lift names, and the lift not yet done this week that trains category c most */
-const LIFTNAME = { mon: 'Glutes A', tue: 'Push', thu: 'Glutes B', fri: 'Pull', mat: 'Mat + Band' };
+const LIFTNAME = { mon: 'Glutes A', tue: 'Push', thu: 'Glutes B', fri: 'Pull', dbu: 'DB Upper', mat: 'Mat + Band' };
 function liftFor(c) {
   const ws = weekStart(), doneIds = new Set(S.sessions.filter(x => x.date >= ws).map(x => x.day)); let best = null, bv = 0;
   LIFTS.forEach(id => { if (doneIds.has(id)) return; const v = plannedSets(id, c); if (v > bv) { bv = v; best = id; } });
@@ -2005,11 +2089,12 @@ function liftFor(c) {
 }
 /* the hk each picker row adds, in program order; light-only days use light moves or light twins;
    home days (Mat + Band) use band and mat moves only (HOMEPL), never one that needs a pull-up bar */
-function rowsFor(c, lo, home) {
+function rowsFor(c, lo, home, nb) {
   const out = [];
   Object.keys(HKDEF).forEach(hk => { const t = TAGS[hk]; if (!t || t.old || t.to || t.p !== c) return;
     const use = !lo ? hk : t.l ? hk : t.lv || null; if (!use || out.includes(use)) return;
     if (home && (!HOMEPL.includes(TAGS[use].pl) || TAGS[use].bar)) return;
+    if (nb && !noBench(use)) return;   /* v3.13: DB Upper day lists no-bench moves only */
     out.push(use); });
   return out;
 }
@@ -2020,7 +2105,7 @@ function recommend(day) {
   const tod = dayCat(today, day), yes = dayCat(addDays(today, -1), null), gt = glutesTomorrow(), have = todaySet(day);
   const info = {};
   CATS.forEach(c => {
-    const lo = lightOnly(day), rows = rowsFor(c, lo, !!day.home), free = rows.filter(hk => !have.has(canon(hk))), lf = liftFor(c);
+    const lo = lightOnly(day), rows = rowsFor(c, lo, !!day.home, !!day.nobench), free = rows.filter(hk => !have.has(canon(hk))), lf = liftFor(c);
     /* v3.11: glutes rest the day before and after a glute day; a high-sore area rests (readiness) */
     const gy = c === 'Glutes' && lo && !gt && glutesYday(), sore = soreCat(c), rest = (c === 'Glutes' && (!!gt || gy)) || sore;
     const hint = sore ? 'Sore today. Rest it.' : gy ? 'Glutes yesterday. Skip extra glute moves.' : rest ? LIFTNAME[gt] + ' tomorrow. Rest them.' : lo && !rows.length ? (wc.G[c] >= 2 && lf ? 'Do ' + LIFTNAME[lf] + ' day next' : 'No easy moves today')
@@ -2028,7 +2113,7 @@ function recommend(day) {
     info[c] = { T: wc.T[c], D: wc.D[c], L: wc.L[c], G: wc.G[c], R: tod[c] + yes[c], lo, rows, free, hint, off: rest || (lo && !rows.length) };
   });
   let cat = null, line = '';
-  const cand = CATS.filter(c => { const i = info[c]; return i.T > 0 && i.G >= 2 && i.R < 3 && !i.off && i.free.length; });
+  const cand = CATS.filter(c => { const i = info[c]; return i.T > 0 && i.G >= 2 && i.R < 3 && !i.off && i.free.length && !(CAP[c] && i.D >= CAP[c]); });
   cand.forEach(c => { if (!cat || info[c].G / info[c].T > info[cat].G / info[cat].T + 1e-9) cat = c; });
   if (modeOn(day.id) === 'light') cat = null;   /* Light day: no push to add extras */
   if (!S.sessions.length && !Object.keys(S.history).length) { cat = null; line = 'No data yet. Pick any.'; }
@@ -2801,7 +2886,7 @@ function roleOf(plan, i) { const id = plan[i];
   if (i === FRI) return 'flex';
   if (id === 'rest' || id === 'off' || id === 'flex') return 'rest';
   return REC.includes(id) ? 'rec' : 'bonus'; }
-const EMPH = { mon: 'Glutes', thu: 'Side glutes, hams', tue: 'Chest, shoulders', fri: 'Back', mat: 'Glutes, core', wed: 'Full body', sat: 'Cardio, legs', sun: 'Mobility', walk: 'Easy cardio' };
+const EMPH = { mon: 'Glutes', thu: 'Side glutes, hams', tue: 'Chest, shoulders', fri: 'Back', dbu: 'Chest, shoulders · no bench', mat: 'Glutes, core', wed: 'Full body', sat: 'Cardio, legs', sun: 'Mobility', walk: 'Easy cardio' };
 const slotName = id => (id === 'off' ? 'Day off' : id === 'flex' ? 'Flex Day' : id === 'rest' ? 'Rest' : LIFTNAME[id] || DAYS[id].title);
 /* planned minutes of a workout: sets x (rest + 45 s), class cards, warm-up */
 function durOf(id) { const d = DAYS[id]; if (!d) return 0;
@@ -2813,7 +2898,7 @@ const trainOn = d => S.sessions.some(s => s && s.date === d && DAYS[s.day] && !R
 /* glute sets per week: target 12-24, ceiling 28. Each Pump class adds 2 (max 4): exposure, never a Glutes workout */
 const GL = { lo: 12, hi: 24, max: 28, pump: 2, pumpMax: 4 };
 /* push vs pull, rolling 14 days. Lateral raises count for neither; Pump counts for both, so it is left out of the ratio */
-const PUSHX = ['shoulderpress', 'dbspress', 'arnold'], PULLX = ['facepull', 'reardelt', 'dber', 'pullapart', 'bander'];
+const PUSHX = ['shoulderpress', 'dbspress', 'arnold', 'wallpress', 'hkpress'], PULLX = ['facepull', 'reardelt', 'dber', 'pullapart', 'bander', 'slrear'];
 function pushPull(a, b) { let push = 0, pull = 0;
   for (const hk in S.history) { const t = tagOf(hk), c = canon(hk); if (!t || !Array.isArray(S.history[hk])) continue;
     const isP = t.p === 'Chest' || PUSHX.includes(c), isL = t.p === 'Back' || PULLX.includes(c); if (!isP && !isL) continue;
@@ -2972,10 +3057,11 @@ function renderStats() {
 /* plan warnings: short, no guilt words. Glutes A/B and Pump need a day between; Fri Glutes before Sat Pump overlaps */
 function planWarn(plan) {
   const w = [], glu = x => x === 'mon' || x === 'thu', big = plan.filter(x => x === 'wed').length >= 3;
+  const upr = x => x === 'tue' || x === 'fri' || x === 'dbu';   /* DB Upper trains both push and pull */
   for (let i = 0; i < 6; i++) { const a = plan[i], b = plan[i + 1];
     if (glu(a) && glu(b)) w.push('Glutes 2 days running. Keep 2 days apart.');
     if (a === 'wed' && b === 'wed') w.push('Pump 2 days running. Keep 48 h apart.');
-    if ((a === 'tue' && b === 'tue') || (a === 'fri' && b === 'fri')) w.push('Same muscles 2 days running.');
+    if (upr(a) && upr(b) && (a === b || a === 'dbu' || b === 'dbu')) w.push('Same muscles 2 days running.');
     if (glu(a) && b === 'wed') w.push(DOW[i] + ' Glutes, ' + DOW[i + 1] + ' Pump: keep ' + DOW[i] + ' Normal or Light.');
     if (big && ((a === 'wed' && b === 'sat') || (a === 'sat' && b === 'wed'))) w.push('Pump and Combat back to back. Use low options.'); }
   if (plan.filter(restLike).length < 2) w.push('Fewer than 2 rest days. Keep 2.');
@@ -3022,7 +3108,9 @@ function statsWeek() {
   }
   const rows = CATS_R.map(c => {
     const T = k.T[c], D = k.D[c], L = past ? 0 : k.L[c], mx = Math.max(T, D + L, 1), dw = Math.min(100, D / mx * 100), lw = Math.min(100 - dw, L / mx * 100);
-    return `<div class="cset ${c === 'Legs' ? 'dimrow' : ''}"><span class="mg">${c}</span><span class="cbar"><i style="width:${dw}%"></i>${L ? `<i class="lt" style="width:${lw}%"></i>` : ''}</span><span class="mv">${rh(D)}<small> / ${rh(T)}</small></span></div>`;
+    /* v3.13: Low = under the weekly floor even with the plan; High = over the weekly max */
+    const flag = CAP[c] && D > CAP[c] + 0.01 ? 'High' : FLOOR[c] && D + L < FLOOR[c] - 0.01 ? 'Low' : '';
+    return `<div class="cset ${c === 'Legs' ? 'dimrow' : ''}"><span class="mg">${c}</span><span class="cbar"><i style="width:${dw}%"></i>${L ? `<i class="lt" style="width:${lw}%"></i>` : ''}</span><span class="mv">${rh(D)}<small> / ${rh(T)}</small>${flag ? `<em>${flag}</em>` : ''}</span></div>`;
   }).join('');
   const dlist = plan.map((id, i) => (isWk(id) ? `<div class="dl ${st.done[i] ? 'yes' : ''}"><span class="d1">${DOW[i]}</span><span class="d2">${slotName(id)} <em>${ROLE[roleOf(plan, i)]}</em><small>${EMPH[id]}</small></span><span class="d3">${slotMode(wi, i)}<small>~${durOf(id)} min</small></span></div>` : '')).join('');
   /* progress: level, streak, quests, recent rewards, achievements */
@@ -3041,6 +3129,9 @@ function statsWeek() {
     <div class="wnav"><button data-wk="-1" aria-label="Previous week">‹</button><div><b>${label}</b><small>${rangeLabel(ws, we)}</small></div><button data-wk="1" aria-label="Next week">›</button></div>
     <div class="plan">${slots}</div>
     <div class="shead">${weekVerdict(wi)}</div>
+    <div class="lbl">Muscle sets · done / target</div>
+    <div class="msets">${past ? '' : '<div class="clg"><span><i></i>Done</span><span><i class="lt"></i>Planned</span></div>'}${rows}</div>
+    ${ans ? `<div class="shead">${ans}</div>` : ''}
     <div class="tgt">${core}${bonus}</div>
     ${fri}${marks}${warns}${st.extra.length ? `<div class="note">Also done: ${st.extra.join(', ')}</div>` : ''}
     <div class="setrow"><span>${(GOALS.find(x => x[0] === p.primaryGoal) || GOALS[2])[1]} · ${p.pumpTarget} Pump</span><button class="chipb ${p.goalSet ? '' : 'on'}" data-setup="1">${p.goalSet ? 'Week setup' : 'Pick your goal'}</button></div>
@@ -3055,9 +3146,6 @@ function statsWeek() {
       ${recent ? `<div class="qh">Recent</div>${recent}` : ''}
       ${ach.length ? `<div class="qh">Badges ${ach.length}/${ACH.length}</div><div class="ach">${ach.map(a => `<span class="badge">${a.name}</span>`).join('')}</div>` : ''}
     </div>
-    ${ans ? `<div class="shead">${ans}</div>` : ''}
-    <div class="lbl">Muscle sets · done / target</div>
-    <div class="msets">${past ? '' : '<div class="clg"><span><i></i>Done</span><span><i class="lt"></i>Planned</span></div>'}${rows}</div>
     ${clsLine(ws, we)}`;
 }
 /* 4 weeks (rolling, step back 4 weeks at a time): done vs plan, stronger or not, weeks pattern, workouts */
@@ -3171,7 +3259,7 @@ function statsLifts() {
 }
 /* plan editing: one slot, or the week setup (planEdit.setup) */
 let planEdit = null;
-const FRIOPT = ['mon', 'thu', 'tue', 'fri', 'walk', 'mat', 'rest', 'off', 'wed', 'sat', 'sun'];
+const FRIOPT = ['mon', 'thu', 'tue', 'fri', 'dbu', 'walk', 'mat', 'rest', 'off', 'wed', 'sat', 'sun'];
 const pickName = id => (id === 'rest' ? 'Rest day' : id === 'off' ? 'Day off / social' : DAYS[id].title);
 function openPlan(ws, i) {
   planEdit = { ws, i };
@@ -3255,7 +3343,7 @@ function renderAdd() {
       const rows = i.rows.filter(hk => pls.includes((TAGS[hk] || {}).pl)); if (!rows.length) return;
       h += `<div class="lbl">${lab}</div><div class="mlist">` + rows.map(hk => {
         const d = HKDEF[hk], tod = have.has(canon(hk)), chip = tod ? 'Today' : recentTxt(hk);
-        return `<button class="xrow" data-addhk="${hk}" ${tod ? 'disabled' : ''}><span class="xf">${moveSVG(d.move, false)}</span><span class="xt"><b>${d.name}</b><small>${lab === 'Band' ? TAGS[hk].pl + ' · ' : ''}${lastTxt(hk)}</small></span>${chip ? `<span class="badge ${tod ? 'gray' : ''}">${chip}</span>` : '<span></span>'}<span class="chev">›</span></button>`;
+        return `<button class="xrow" data-addhk="${hk}" ${tod ? 'disabled' : ''}><span class="xf">${moveSVG(d.move, false)}</span><span class="xt"><b>${d.name}</b><small>${lab === 'Band' ? TAGS[hk].pl + ' · ' : lab === 'Dumbbell' && TAGS[hk].nb && !day.nobench ? 'No bench · ' : ''}${lastTxt(hk)}</small></span>${chip ? `<span class="badge ${tod ? 'gray' : ''}">${chip}</span>` : '<span></span>'}<span class="chev">›</span></button>`;
       }).join('') + '</div>';
     });
     if (!i.rows.length) h += '<div class="empty">No easy moves today.</div>';
@@ -3487,7 +3575,7 @@ try { const neu = syncGame(); if (neu.length) setTimeout(() => toast('Badge: ' +
 render(); resumeTimer();
 if (!localStorage.getItem(KEY + '_seen')) { openModal('mHow'); try { localStorage.setItem(KEY + '_seen', '1'); } catch (e) {} }
 /* keep APP_VER in step with VERSION in sw.js */
-const APP_VER = '3.12.0';
+const APP_VER = '3.13.0';
 $('#appVer').textContent = 'SCULPT v' + APP_VER;
 if ('serviceWorker' in navigator) {
   const hadCtrl = !!navigator.serviceWorker.controller;
